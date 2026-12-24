@@ -1,0 +1,2 @@
+import {sendJson,requireAdmin} from '../../_lib.js';
+export default async function handler(req,res){if(req.method!=='DELETE')return sendJson(res,405,{error:'Method not allowed'});try{const {client}=await requireAdmin(req);const {error}=await client.from('products').update({active:false}).eq('id',req.query.id);if(error)throw error;return sendJson(res,200,{success:true});}catch(e){return sendJson(res,e.status||500,{error:e.status?e.message:'Could not remove product.'});}}
