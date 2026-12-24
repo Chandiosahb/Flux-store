@@ -1,0 +1,2 @@
+import {db,sendJson} from './_lib.js';
+export default async function handler(req,res){if(req.method!=='GET')return sendJson(res,405,{error:'Method not allowed'});try{const {data,error}=await db().from('products').select('id,name,category,description,price,stock,image_url,active').eq('active',true).order('created_at',{ascending:false});if(error)throw error;sendJson(res,200,data||[]);}catch(e){sendJson(res,500,{error:'Could not load products.'});}}
