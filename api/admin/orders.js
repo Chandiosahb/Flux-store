@@ -1,0 +1,2 @@
+import {sendJson,requireAdmin} from '../_lib.js';
+export default async function handler(req,res){if(req.method!=='GET')return sendJson(res,405,{error:'Method not allowed'});try{const {client}=await requireAdmin(req);const {data,error}=await client.from('orders').select('*').order('created_at',{ascending:false}).limit(200);if(error)throw error;return sendJson(res,200,data||[]);}catch(e){return sendJson(res,e.status||500,{error:e.status?e.message:'Could not load orders.'});}}
