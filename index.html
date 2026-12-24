@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <meta name="description" content="FLUX STORE — curated essentials, delivered across Pakistan." />
+  <title>FLUX STORE — Shop the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="announcement">FLAT Rs. 250 DELIVERY · FREE DELIVERY ON ORDERS ABOVE Rs. 5,000</div>
+  <header class="header">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>FLUX<span class="gold"> STORE</span><small>CURATED FOR EVERYDAY</small></span></a>
+    <nav class="nav"><a href="#shop">Shop</a><a href="#why">Why Flux</a><a href="#contact">Contact</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="cart-btn" id="cartOpen">Bag <span id="cartCount">0</span></button>
+      <button class="menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+  <div class="search-wrap hidden" id="searchWrap"><input id="searchInput" placeholder="Search products..." /><button id="searchClose">✕</button></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE FLUX COLLECTION · 2026</p>
+        <h1>Find your<br><em>everyday</em> upgrade.</h1>
+        <p class="hero-desc">Thoughtfully selected essentials across tech, style, home and more. A better kind of everyday shopping.</p>
+        <a class="primary-btn" href="#shop">Explore collection <span>↗</span></a>
+        <div class="hero-note"><span class="gold-dot"></span> DELIVERY ACROSS PAKISTAN</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-card"><div class="hero-card-top">FLUX / 001 <span>NEW SEASON</span></div><div class="hero-product-shape">F</div><div class="hero-card-bottom"><span>THE ESSENTIAL EDIT</span><b>01 — 06</b></div></div>
+        <div class="floating-tag tag-top">DESIGNED TO<br>FIT YOUR LIFE</div><div class="floating-tag tag-bottom">LESS NOISE.<br>MORE VALUE.</div>
+      </div>
+    </section>
+    <section class="trust-strip"><div><b>01</b><span>Curated products</span></div><div><b>02</b><span>Cash on delivery</span></div><div><b>03</b><span>Pakistan-wide delivery</span></div><div><b>04</b><span>Simple returns support</span></div></section>
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Shop by <em>category</em></h2></div><p>Useful finds. Considered choices.<br>All in one place.</p></div>
+      <div class="category-row" id="categories">
+        <button class="category-chip active" data-category="All">All products</button>
+        <button class="category-chip" data-category="Electronics">Electronics</button>
+        <button class="category-chip" data-category="Fashion">Fashion</button>
+        <button class="category-chip" data-category="Home & Living">Home & Living</button>
+        <button class="category-chip" data-category="Beauty">Beauty</button>
+        <button class="category-chip" data-category="Sports">Sports</button>
+        <button class="category-chip" data-category="Accessories">Accessories</button>
+      </div>
+      <div class="results-line"><span id="resultCount">Loading collection…</span><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+      <div class="product-grid" id="productGrid"><div class="loading">Preparing the collection…</div></div>
+    </section>
+    <section class="editorial" id="why"><div><p class="eyebrow">THE FLUX STANDARD</p><h2>Good finds.<br><em>No fuss.</em></h2></div><p>We bring together practical products across the things you use every day. Browse, order in a few steps, and pay when your parcel arrives.</p></section>
+    <section class="contact-band" id="contact"><div><p class="eyebrow">NEED A HAND?</p><h2>We're here to help.</h2><p>Questions about an order? Contact our team and include your order number.</p></div><a class="outline-btn" href="mailto:pubg3370330333@gmail.com">Contact support ↗</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>FLUX<span class="gold"> STORE</span><small>CURATED FOR EVERYDAY</small></span></a><span>© 2026 FLUX STORE. All rights reserved.</span><a href="/admin.html">Store admin</a></footer>
+
+  <div class="overlay hidden" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Your bag <span id="drawerCount">(0)</span></h3></div><button class="close-btn" id="cartClose">✕</button></div><div id="cartItems" class="cart-items"><p class="empty">Your bag is waiting for something good.</p></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><b id="cartSubtotal">Rs. 0</b></div><p class="delivery-hint" id="deliveryHint">Delivery Rs. 250 · Free over Rs. 5,000</p><button class="primary-btn full" id="checkoutOpen">Continue to checkout ↗</button></div></aside>
+
+  <div class="modal-backdrop hidden" id="checkoutModal"><div class="modal"><div class="modal-head"><div><p class="eyebrow">ALMOST THERE</p><h3>Delivery details</h3></div><button class="close-btn" id="checkoutClose">✕</button></div><form id="checkoutForm">
+    <div class="form-grid"><label>Full name<input name="customer_name" required maxlength="100" placeholder="Your name"></label><label>Phone number<input name="phone" required maxlength="30" placeholder="03XX XXXXXXX"></label><label class="wide">Email (optional)<input name="email" type="email" maxlength="150" placeholder="you@example.com"></label><label class="wide">Full delivery address<textarea name="address" required maxlength="500" placeholder="House, street, area, city"></textarea></label><label>City<input name="city" required maxlength="80" placeholder="e.g. Karachi"></label><label>Payment method<select name="payment_method"><option value="cod">Cash on Delivery</option></select></label></div>
+    <label class="check-label"><input type="checkbox" name="open_parcel_requested"> Request open-parcel facility (subject to courier/seller approval)</label>
+    <div class="checkout-total"><span>Estimated total</span><b id="checkoutTotal">Rs. 0</b></div><p class="fine-print">Your order will be confirmed by our team. Payment is collected in cash on delivery. Online card/wallet payments are not enabled.</p>
+    <button class="primary-btn full" type="submit" id="placeOrder">Place order ↗</button><p class="form-message" id="checkoutMessage"></p>
+  </form></div></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
